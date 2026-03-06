@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "services/crawler",
+    "services/indexer",
+    "services/search-core",
+]
+resolver = "2"
