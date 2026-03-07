@@ -1,0 +1,5 @@
+<main>
+    <h1>🔍 Search Engine</h1>
+    <app-search-bar (searched)="onSearch($event)" />
+    <app-results [results]="results()" [query]="currentQuery()" [loading]="loading()" />
+</main>

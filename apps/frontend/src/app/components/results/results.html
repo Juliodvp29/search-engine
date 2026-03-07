@@ -1,0 +1,23 @@
+@if (loading()) {
+<p class="loading">Searching...</p>
+}
+
+@if (!loading() && query() && results().length === 0) {
+<p class="no-results">No results found for "{{ query() }}"</p>
+}
+
+@if (!loading() && results().length > 0) {
+<div class="results">
+    <p class="results-count">Results for "<strong>{{ query() }}</strong>"</p>
+    @for (result of results(); track result.rank) {
+    <div class="result-item">
+        <span class="rank">{{ result.rank }}</span>
+        <div class="result-content">
+            <a [href]="result.url" target="_blank">{{ result.title }}</a>
+            <span class="url">{{ result.url }}</span>
+            <span class="score">Score: {{ result.score | number:'1.4-4' }}</span>
+        </div>
+    </div>
+    }
+</div>
+}
