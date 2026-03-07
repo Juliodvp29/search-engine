@@ -10,10 +10,6 @@ apps/frontend/node_modules/
 apps/frontend/dist/
 apps/frontend/.angular/
 
-# Data
-data/pages.json
-data/index.json
-
 # OS
 .DS_Store
 Thumbs.db
