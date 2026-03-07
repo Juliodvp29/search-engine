@@ -1,16 +1,26 @@
 mod index;
 mod tokenizer;
 
+use clap::Parser;
 use std::fs;
 
+#[derive(Parser)]
+#[command(name = "indexer")]
+#[command(about = "Builds inverted index from crawled pages")]
+struct Args {
+    #[arg(long, default_value = "../../data/pages.json")]
+    input: String,
+
+    #[arg(long, default_value = "../../data/index.json")]
+    output: String,
+}
+
 fn main() {
-    let input_path = "../../data/pages.json";
-    let output_path = "../../data/index.json";
+    let args = Args::parse();
 
-    println!("Reading pages from {}...", input_path);
+    println!("Reading pages from {}...", args.input);
 
-    let raw = fs::read_to_string(input_path).expect("Could not read pages.json");
-
+    let raw = fs::read_to_string(&args.input).expect("Could not read pages.json");
     let pages: Vec<index::Page> = serde_json::from_str(&raw).expect("Error parsing pages.json");
 
     println!("Loaded pages: {}", pages.len());
@@ -21,7 +31,7 @@ fn main() {
 
     let json = serde_json::to_string_pretty(&inverted_index).expect("Error serializing index");
 
-    fs::write(output_path, json).expect("Error saving index.json");
+    fs::write(&args.output, json).expect("Error saving index.json");
 
-    println!("Index saved to {}", output_path);
+    println!("Index saved to {}", args.output);
 }

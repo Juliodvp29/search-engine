@@ -68,17 +68,21 @@ $URLS = @(
 Write-Host "Starting crawl of $($URLS.Count) URLs..." -ForegroundColor Cyan
 Write-Host "Depth: $DEPTH | Max pages per URL: $MAX_PAGES | Concurrent: $CONCURRENT`n" -ForegroundColor Gray
 
+Write-Host "Limpiando datos anteriores..." -ForegroundColor Gray
+'[]' | Set-Content ".\data\pages.json"
+'{}' | Set-Content ".\data\index.json"
+
 $total = $URLS.Count
 $current = 0
 
 foreach ($url in $URLS) {
     $current++
     Write-Host "[$current/$total] Crawling: $url" -ForegroundColor Yellow
-    & $CRAWLER --url $url --depth $DEPTH --max-pages $MAX_PAGES --concurrent $CONCURRENT
+    & $CRAWLER --url $url --depth $DEPTH --max-pages $MAX_PAGES --concurrent $CONCURRENT --output ".\data\pages.json"
     Write-Host ""
 }
 
 Write-Host "Re-indexing..." -ForegroundColor Cyan
-& $INDEXER
+& $INDEXER --input ".\data\pages.json" --output ".\data\index.json"
 
 Write-Host "`nDone!" -ForegroundColor Green
