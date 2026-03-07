@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      - BINARY_PATH=/usr/local/bin/search-core
+      - PAGES_PATH=/data/pages.json
+      - INDEX_PATH=/data/index.json
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
