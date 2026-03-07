@@ -1,5 +1,9 @@
 # Search Engine — Project Documentation
 
+<p align="center">
+  <img src="assets/preview.png" alt="Search Engine Preview" width="800"/>
+</p>
+
 **Author:** Julio Otero  
 **Stack:** Rust · Node.js / TypeScript · Angular  
 **Type:** Monorepo — Full Stack Search Engine
