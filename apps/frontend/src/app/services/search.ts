@@ -14,6 +14,10 @@ export interface SearchResponse {
   results: SearchResult[];
 }
 
+export interface AutocompleteResponse {
+  suggestions: string[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -25,6 +29,12 @@ export class SearchService {
   search(query: string): Observable<SearchResponse> {
     return this.http.get<SearchResponse>(`${this.apiUrl}/search`, {
       params: { q: query }
+    });
+  }
+
+  autocomplete(prefix: string): Observable<AutocompleteResponse> {
+    return this.http.get<AutocompleteResponse>(`${this.apiUrl}/autocomplete`, {
+      params: { q: prefix }
     });
   }
 }

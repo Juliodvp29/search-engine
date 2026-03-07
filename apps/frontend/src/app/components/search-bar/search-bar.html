@@ -1,5 +1,15 @@
-<div class="search-bar">
-    <input type="text" placeholder="Search..." [ngModel]="query()" (ngModelChange)="query.set($event)"
-        (keydown)="onKeyDown($event)" />
-    <button (click)="onSearch()">🔍</button>
+<div class="search-bar-wrapper">
+    <div class="search-bar">
+        <input type="text" placeholder="Search..." [ngModel]="query()" (ngModelChange)="query.set($event)"
+            (input)="onInput()" (keydown)="onKeyDown($event)" />
+        <button (click)="onSearch()">🔍</button>
+    </div>
+
+    @if (showSuggestions()) {
+    <ul class="suggestions">
+        @for (suggestion of suggestions(); track suggestion) {
+        <li (click)="selectSuggestion(suggestion)">{{ suggestion }}</li>
+        }
+    </ul>
+    }
 </div>

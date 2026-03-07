@@ -60,3 +60,42 @@
 .search-bar button:active {
     transform: scale(0.95);
 }
+
+.search-bar-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-bar-wrapper .search-bar {
+    max-width: 100%;
+}
+
+.suggestions {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    list-style: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.suggestions li {
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.suggestions li:hover {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+}

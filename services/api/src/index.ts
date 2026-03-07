@@ -1,8 +1,12 @@
 import express, { Request, Response } from "express";
 import { runSearch } from "./search";
+import fs from "fs";
+import path from "path";
 
 const app = express();
 const PORT = 3000;
+const INDEX_PATH = process.env['INDEX_PATH'] ??
+    path.resolve(__dirname, "../../../data/index.json");
 
 app.use(express.json());
 
@@ -33,6 +37,30 @@ app.get("/search", async (req: Request, res: Response) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: "Search failed" });
+    }
+});
+
+// Autocomplete endpoint
+app.get("/autocomplete", async (req: Request, res: Response) => {
+    const prefix = (req.query.q as string)?.toLowerCase().trim();
+
+    if (!prefix || prefix.length < 2) {
+        res.json({ suggestions: [] });
+        return;
+    }
+
+    try {
+        const indexRaw = fs.readFileSync(INDEX_PATH, "utf-8");
+        const index = JSON.parse(indexRaw);
+
+        const suggestions = Object.keys(index)
+            .filter((token) => token.startsWith(prefix))
+            .sort()
+            .slice(0, 5);
+
+        res.json({ suggestions });
+    } catch {
+        res.json({ suggestions: [] });
     }
 });
 
