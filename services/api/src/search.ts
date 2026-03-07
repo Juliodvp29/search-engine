@@ -13,13 +13,18 @@ export interface SearchResponse {
     results: SearchResult[];
 }
 
-const BINARY_PATH = path.resolve(
-    __dirname,
-    "../../../target/release/search-core.exe"
-);
+// Use environment variables set in docker-compose.yml, fallback to local dev paths
+const BINARY_PATH =
+    process.env.BINARY_PATH ??
+    path.resolve(__dirname, "../../../target/release/search-core.exe");
 
-const PAGES_PATH = path.resolve(__dirname, "../../../data/pages.json");
-const INDEX_PATH = path.resolve(__dirname, "../../../data/index.json");
+const PAGES_PATH =
+    process.env.PAGES_PATH ??
+    path.resolve(__dirname, "../../../data/pages.json");
+
+const INDEX_PATH =
+    process.env.INDEX_PATH ??
+    path.resolve(__dirname, "../../../data/index.json");
 
 export function runSearch(query: string): Promise<SearchResponse> {
     return new Promise((resolve, reject) => {
